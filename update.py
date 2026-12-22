@@ -36,7 +36,7 @@ for heading,account,items in sections:
         d.line((28,y+55,770,y+55),"#823ac4")
         y+=60
     y+=16
-stamp = datetime.now(timezone.utc).strftime("Last updated: %Y-%m-%d %H:%M UTC")
+stamp = datetime.now(tz=timezone.utc).strftime("Last updated: %Y-%m-%d %H:%M UTC")
 d.text((770, im.height-25), stamp, font=font.font_variant(size=21), anchor="rm", fill="#cf9aff")
 im.save("log.png")
 
