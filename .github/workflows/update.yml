@@ -4,7 +4,7 @@ on:
     paths: ["update.py", ".github/workflows/update.yml"]
   workflow_dispatch:
   schedule:
-    - cron: "2,17,32,47 * * * *"
+    - cron: "*/15 * * * *"
 permissions:
   contents: write
 jobs:
@@ -16,15 +16,14 @@ jobs:
         with:
           python-version: "3.13"
       - run: |
-          sudo apt-get update
-          sudo apt-get install -y fonts-dejavu-core
+          test -f /usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf || (sudo apt-get update && sudo apt-get install -y fonts-dejavu-core)
           python -m pip install Pillow
           python update.py
           git config user.name "Steam log"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add log.png
+          git add log.png activity.json
           if ! git diff --cached --quiet; then
-            git commit -m "Refresh Steam activity"
+            git commit -m "Refresh public media activity"
             git push
           fi
 
