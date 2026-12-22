@@ -4,7 +4,7 @@ on:
     paths: ["update.py", ".github/workflows/update.yml"]
   workflow_dispatch:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "2,17,32,47 * * * *"
 permissions:
   contents: write
 jobs:
