@@ -19,20 +19,20 @@ for entry in entries:
     rows.append((media["title"]["romaji"],("Ep. " if media["type"]=="ANIME" else "Ch. ")+str(entry["progress"])))
 steam=[(g.findtext("gameName"),g.findtext("hoursOnRecord")+" h total" if g.findtext("hoursOnRecord") else "") for g in games]
 sections=[("Watch/Read: Now","deflower / AniList",rows or [("No current entries","")]),("Games: Recent","Nick / Steam",steam)]
-im=Image.new("RGB",(800,sum(78+60*len(items) for _,_,items in sections)+10),"#e9eff0")
+im=Image.new("RGB",(800,sum(78+60*len(items) for _,_,items in sections)+10),"#000000")
 d=ImageDraw.Draw(im)
 y=12
 for heading,account,items in sections:
-    d.rectangle((12,y,787,y+52),"#9ebcc2")
-    d.text((28,y+26),heading,font=font,anchor="lm",fill="#10282e")
-    d.text((770,y+26),account,font=font,anchor="rm",fill="#234950")
+    d.rectangle((12,y,787,y+52),"#6726a6")
+    d.text((28,y+26),heading,font=font,anchor="lm",fill="#ffffff")
+    d.text((770,y+26),account,font=font,anchor="rm",fill="#f3e5ff")
     y+=62
     for name,detail in items:
         limit=max(5,44-len(detail))
         if len(name)>limit: name=name[:limit-1]+"…"
-        d.text((30,y+26),name,font=font,anchor="lm",fill="#182e33")
-        d.text((770,y+26),detail,font=font,anchor="rm",fill="#35626b")
-        d.line((28,y+55,770,y+55),"#c6d9dc")
+        d.text((30,y+26),name,font=font,anchor="lm",fill="#f7efff")
+        d.text((770,y+26),detail,font=font,anchor="rm",fill="#cf9aff")
+        d.line((28,y+55,770,y+55),"#823ac4")
         y+=60
     y+=16
 im.save("log.png")
