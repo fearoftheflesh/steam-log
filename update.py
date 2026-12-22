@@ -40,3 +40,6 @@ stamp = datetime.now(tz=timezone.utc).strftime("Last updated: %Y-%m-%d %H:%M UTC
 d.text((770, im.height-25), stamp, font=font.font_variant(size=21), anchor="rm", fill="#cf9aff")
 im.save("log.png")
 
+
+with open("activity.json", "w", encoding="utf-8") as out:
+    json.dump({"time": datetime.now(timezone.utc).isoformat(), "rows": rows}, out)
