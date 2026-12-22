@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 import json
 import urllib.request as net
 query="""query { Page(perPage: 4) { mediaList(userName:"deflower",status:CURRENT,sort:UPDATED_TIME_DESC) { progress media { type title { romaji } } } } }"""
@@ -19,7 +20,7 @@ for entry in entries:
     rows.append((media["title"]["romaji"],("Ep. " if media["type"]=="ANIME" else "Ch. ")+str(entry["progress"])))
 steam=[(g.findtext("gameName"),g.findtext("hoursOnRecord")+" h total" if g.findtext("hoursOnRecord") else "") for g in games]
 sections=[("Watch/Read: Now","deflower / AniList",rows or [("No current entries","")]),("Games: Recent","Nick / Steam",steam)]
-im=Image.new("RGB",(800,sum(78+60*len(items) for _,_,items in sections)+10),"#000000")
+im=Image.new("RGB",(800,sum(78+60*len(items) for _,_,items in sections)+44),"#000000")
 d=ImageDraw.Draw(im)
 y=12
 for heading,account,items in sections:
@@ -35,5 +36,7 @@ for heading,account,items in sections:
         d.line((28,y+55,770,y+55),"#823ac4")
         y+=60
     y+=16
+stamp = datetime.now(timezone.utc).strftime("Last updated: %Y-%m-%d %H:%M UTC")
+d.text((770, im.height-25), stamp, font=font.font_variant(size=21), anchor="rm", fill="#cf9aff")
 im.save("log.png")
 
